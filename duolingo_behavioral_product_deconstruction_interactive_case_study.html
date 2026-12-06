@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bir Psikolog Gözünden Duolingo | Dilara Elhan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #04150e;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom Duolingo 3D Button Styling */
+        .duo-btn-blue {
+            background-color: #1cb0f6;
+            box-shadow: 0 4px 0 #1899d6;
+            transition: all 0.1s ease;
+        }
+        .duo-btn-blue:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #1899d6;
+        }
+        .duo-btn-green {
+            background-color: #58cc02;
+            box-shadow: 0 4px 0 #46a302;
+            transition: all 0.1s ease;
+        }
+        .duo-btn-purple {
+            background-color: #ce82ff;
+            box-shadow: 0 4px 0 #a568cc;
+        }
+        .duo-card {
+            border: 2px solid #e5e5e5;
+            box-shadow: 0 3px 0 #e5e5e5;
+        }
+        /* Smooth Slide Transitions */
+        .slide-enter {
+            animation: slideFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Subtle float animation for mascot elements */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-float {
+            animation: floatSlow 3s ease-in-out infinite;
+        }
+        /* Custom Scrollbar for right panel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(6, 78, 59, 0.35);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #065f46;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-gradient-to-br from-[#03120b] via-[#062418] to-[#03120b] text-slate-100 selection:bg-emerald-500 selection:text-white">
+
+    <!-- Top Navigation Bar (Growth.Design Style) -->
+    <header class="w-full border-b border-emerald-900/70 bg-[#03120b]/85 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand & Author Info -->
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-lime-400 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                    <i data-lucide="brain-circuit" class="w-5 h-5 text-slate-950"></i>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <span class="font-display font-bold text-sm sm:text-base tracking-tight text-white">Bir Psikolog Gözünden Duolingo</span>
+                        <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            Davranışsal Ürün Analizi
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400">Hazırlayan: <span class="text-slate-200 font-medium">Dilara Elhan</span> • Psikolog & Junior Product Specialist</p>
+                </div>
+            </div>
+
+            <!-- Slide Stepper & Quick Jump -->
+            <div class="flex items-center space-x-3">
+                <div class="hidden sm:flex items-center space-x-1.5 bg-emerald-950/90 px-3 py-1.5 rounded-full border border-emerald-800/70" id="step-dots">
+                    <!-- Dots injected by JS -->
+                </div>
+                <span id="slide-counter" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950 text-emerald-200 border border-emerald-800/80">
+                    1 / 9
+                </span>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full h-1 bg-emerald-950">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-400 via-lime-400 to-sky-400 transition-all duration-300" style="width: 11.11%;"></div>
+        </div>
+    </header>
+
+    <!-- Main Interactive Stage -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex items-center">
+        <div id="stage-container" class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center slide-enter">
+            
+            <!-- Left Column: Interactive Mobile Screen Simulation (5 cols on lg) -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                <!-- iPhone Frame -->
+                <div class="relative w-[300px] sm:w-[320px] h-[610px] bg-slate-950 rounded-[46px] p-3 shadow-2xl shadow-black/80 border-[4px] border-slate-800 ring-1 ring-white/10">
+                    <!-- Dynamic Island -->
+                    <div class="absolute top-5 left-1/2 -translate-x-1/2 w-24 h-6 bg-black rounded-full z-30 flex items-center justify-end px-2">
+                        <div class="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-800"></div>
+                    </div>
+                    
+                    <!-- Screen Viewport -->
+                    <div id="phone-screen" class="w-full h-full bg-white text-slate-900 rounded-[36px] overflow-hidden flex flex-col justify-between relative select-none">
+                        <!-- Dynamic screen content rendered via JS -->
+                    </div>
+
+                    <!-- Floating Callouts Outside Phone Frame (Used on Slide 9) -->
+                    <div id="phone-external-callouts" class="pointer-events-none"></div>
+
+                    <!-- Home Indicator -->
+                    <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-28 h-1 bg-slate-900/30 rounded-full z-30"></div>
+                </div>
+                <p id="screen-caption" class="mt-3 text-xs text-slate-400 text-center max-w-xs flex items-center justify-center gap-1.5">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span>Gerçek kullanıcı oturumu ekran görüntülerinden yeniden kurgulandı</span>
+                </p>
+            </div>
+
+            <!-- Right Column: Behavioral Psychology & PM Deconstruction (7 cols on lg) -->
+            <div class="lg:col-span-7 flex flex-col space-y-5" id="analysis-panel">
+                <!-- Dynamic analysis content rendered via JS -->
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Bottom Controls Bar -->
+    <footer class="w-full border-t border-emerald-900/70 bg-[#03120b]/90 backdrop-blur-md py-3.5 sticky bottom-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <button id="prev-btn" onclick="changeSlide(-1)" class="flex items-center space-x-2 px-4 py-2.5 rounded-xl font-semibold text-sm bg-emerald-950 hover:bg-emerald-900 text-emerald-100 border border-emerald-800/80 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Önceki</span>
+            </button>
+
+            <div class="hidden md:flex items-center space-x-2 text-xs text-emerald-200/70">
+                <span>Slaytlar arasında gezinmek için klavye</span>
+                <kbd class="px-2 py-1 bg-emerald-950 border border-emerald-800 rounded text-emerald-200 font-mono">←</kbd>
+                <kbd class="px-2 py-1 bg-emerald-950 border border-emerald-800 rounded text-emerald-200 font-mono">→</kbd>
+                <span>tuşlarını kullanabilirsiniz</span>
+            </div>
+
+            <button id="next-btn" onclick="changeSlide(1)" class="flex items-center space-x-2 px-5 py-2.5 rounded-xl font-bold text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition">
+                <span id="next-btn-text">Analize Başla</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Application Data & Logic -->
+    <script>
+        // Storytelling-driven Turkish Case Study combining Industrial/Social Psychology & Product Management terminology
+        const slides = [
+            {
+                id: 0,
+                badge: "GİRİZGAH • VAKA HİKÂYESİ",
+                badgeColor: "emerald",
+                title: "Bir Psikolog Gözünden Duolingo: Alışkanlık Mimarisi ve Kırılma Noktaları",
+                subtitle: "Uygulamaya geri dönen bir kullanıcının karşılaştığı ekranların psikolojik dinamikler ve kullanıcı deneyimi üzerinden adım adım incelemesi.",
+                caption: "Sunum Özeti • 8 Adımda Kullanıcı Yolculuğu ve Davranışsal Analiz",
+                tags: ["Davranışsal Tasarım", "Kullanıcı Tutundurma", "Endüstri Psikolojisi", "Ürün Stratejisi"],
+                observation: "273 gün boyunca aksatmadan sürdürdüğüm serimi tek bir günde kaybettiğimde, sıfırlanma hissiyle uygulamayı 9 ay boyunca tamamen bıraktım. Aylar sonra uygulamayı yeniden indirdiğimde ise gözlemlediğim davranışsal mühendisliği ve tasarımdaki kör noktaları bir vaka sunumu haline getirdim.",
+                psychologyTitle: "Analizin Psikolojik Çerçevesi",
+                psychologyText: "Kullanıcının uygulamaya dokunduğu ilk milisaniyeden itibaren yaşadığı duygusal ve zihinsel süreçleri; sosyal psikoloji, bilişsel psikoloji, psikolinguistik ve endüstri psikolojisi kuramlarıyla (\"klasik koşullanma\", \"öz-belirleme kuramı\", \"Berlyne'in optimal yenilik kuramı\", \"bilişsel yük\" ve \"yoksunluk ihlali etkisi\") çözümlüyorum.",
+                metricTitle: "Ürün Yönetimi Perspektifi",
+                metricText: "Psikoloji altyapımı ürün dünyasıyla birleştirme yolculuğumda, henüz öğrenme ve derinleşme aşamasında olduğum ürün yönetimi kavramlarını gerçek bir deneyim üzerinde uygulamaya çalışıyorum. Analiz boyunca geri kazanım oranı (resurrection rate), ilk eyleme geçme süresi (TTFA), oturum terki (session drop-off), güncelleme sonrası tutundurma ve seri kaybı kaynaklı müşteri kaybı (churn) gibi temel metrikleri inceliyorum.",
+                hypothesis: null,
+                renderScreen: () => `
+                    <div class="h-full flex flex-col justify-between p-6 pt-12 bg-gradient-to-b from-emerald-500 to-emerald-600 text-white">
+                        <div class="flex justify-end items-center text-xs font-semibold opacity-90">
+                            <span>2026</span>
+                        </div>
+                        <div class="my-auto text-center space-y-4">
+                            <div class="w-20 h-20 mx-auto bg-white rounded-3xl shadow-xl flex items-center justify-center animate-float">
+                                <!-- Stylized Owl SVG -->
+                                <svg viewBox="0 0 100 100" class="w-14 h-14">
+                                    <ellipse cx="50" cy="55" rx="34" ry="30" fill="#58cc02"/>
+                                    <circle cx="37" cy="48" r="12" fill="#ffffff"/>
+                                    <circle cx="63" cy="48" r="12" fill="#ffffff"/>
+                                    <circle cx="39" cy="48" r="5" fill="#1e293b"/>
+                                    <circle cx="61" cy="48" r="5" fill="#1e293b"/>
+                                    <polygon points="45,58 55,58 50,67" fill="#ff9600"/>
+                                    <path d="M25 30 Q35 38 45 32" stroke="#46a302" stroke-width="4" fill="none"/>
+                                    <path d="M75 30 Q65 38 55 32" stroke="#46a302" stroke-width="4" fill="none"/>
+                                </svg>
+                            </div>
+                            <div class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold tracking-wider uppercase">
+                                Bir Psikolog Gözünden
+                            </div>
+                            <h2 class="text-2xl font-extrabold leading-tight">Duolingo: Alışkanlık, Suçluluk ve Yeniden Bağlanma</h2>
+                            <p class="text-xs text-emerald-50 leading-relaxed">
+                                Bir uygulama kullanıcıyı içeri çekmek için duyguları nasıl yönetir ve nerede kendi ayağına çelme takar?
+                            </p>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3.5 border border-white/20 text-left space-y-1">
+                            <p class="text-[11px] uppercase tracking-wider text-emerald-100 font-bold">Hazırlayan</p>
+                            <p class="text-sm font-bold">Dilara Elhan</p>
+                            <p class="text-[11px] text-emerald-100">Psikolog • Junior Product Specialist Adayı</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 1,
+                badge: "01 • İLK TEMAS VE DUYUSAL HAFIZA",
+                badgeColor: "emerald",
+                title: "Tek Bir Kelime Bile Okumadan Hatırlanan Marka Kimliği",
+                subtitle: "Uygulama ikonu değişse bile parmak ucundaki titreşim zihindeki eski anıyı nasıl uyandırıyor?",
+                caption: "1. Adım: Uygulama Açılışı • Pokémon Temalı İkon ve Özgün Titreşim",
+                tags: ["Klasik Koşullanma", "Örtük Bellek", "Olumlu Pekiştireç"],
+                observation: "9 ay sonra uygulamayı yeniden indirdiğimde ilk dikkatimi çeken şey, Pokémon iş birliğiyle yenilenen uygulama ikonu oldu. İkona dokunduğum saniye telefonumda Duolingo'ya özgü o karakteristik titreşimi hissettim; daha sayfa bile yüklenmeden zihnimde marka kimliği ve eski çalışma rutinim canlandı.",
+                psychologyTitle: "Klasik Koşullanma ve Örtük İşlemsel Bellek",
+                psychologyText: "Davranışçı psikolojideki \"klasik koşullanma\" ilkesi gereği; Duolingo'nun uygulama içerisinde sandık açılırken veya bir başarı elde edildiğinde de aynı titreşimi kullanması, bu dokunsal uyaranı zamanla güçlü bir \"olumlu pekiştireç\" haline getirir. Geçmişte yüzlerce kez başarı ve ödül duygusuyla eşleşen bu özgün titreşim (haptic feedback), bilinçli düşünce devreye girmeden önce \"örtük belleği\" harekete geçirir. Görsel yenilik merak uyandırırken, tanıdık titreşim kullanıcıya güvenli ve bildik bir alanda olduğu hissini verir.",
+                metricTitle: "İlk Açılış Bağlılığı ve Marka Hatırlanırlığı",
+                metricText: "Sayfanın yüklenmesi boyunca oluşan bu duygusal köprü, kullanıcının daha ilk saniyede uygulamadan sıkılıp çıkma (early bounce) ihtimalini düşürür.",
+                hypothesis: null,
+                renderScreen: () => `
+                    <div class="h-full flex flex-col justify-between p-5 pt-11 bg-white text-slate-800 relative overflow-hidden">
+                        <div class="flex justify-between text-[11px] text-slate-500 font-semibold px-1">
+                            <span>19:09</span>
+                            <span>5G • 82%</span>
+                        </div>
+                        <div class="my-auto flex flex-col items-center text-center z-10 space-y-5">
+                            <!-- Ripple Haptic Effect & Pokemon Collab App Icon -->
+                            <div class="relative flex items-center justify-center">
+                                <div class="absolute w-40 h-40 rounded-full border-2 border-emerald-400/25 animate-ping"></div>
+                                <div class="absolute w-32 h-32 rounded-full border border-emerald-400/40"></div>
+                                <div class="w-24 h-24 rounded-[26px] bg-slate-50 border-2 border-slate-200 shadow-xl flex items-center justify-center relative overflow-hidden p-1">
+                                    <svg viewBox="0 0 120 120" class="w-full h-full">
+                                        <circle cx="32" cy="36" r="14" fill="#ef4444"/>
+                                        <path d="M18 36 A14 14 0 0 0 46 36 Z" fill="#ffffff"/>
+                                        <rect x="18" y="34" width="28" height="3" fill="#1e293b"/>
+                                        <circle cx="32" cy="35.5" r="3.5" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                                        <circle cx="32" cy="43" r="9" fill="#9a5b3b"/>
+                                        <circle cx="29" cy="42" r="1.5" fill="#1e293b"/>
+                                        <circle cx="35" cy="42" r="1.5" fill="#1e293b"/>
+                                        <circle cx="62" cy="30" r="11" fill="#0284c7"/>
+                                        <circle cx="62" cy="36" r="9" fill="#d99b78"/>
+                                        <path d="M53 31 Q62 25 71 31" stroke="#10b981" stroke-width="4" fill="none"/>
+                                        <circle cx="59" cy="36" r="1.5" fill="#1e293b"/>
+                                        <circle cx="65" cy="36" r="1.5" fill="#1e293b"/>
+                                        <circle cx="92" cy="38" r="11" fill="#1e293b"/>
+                                        <circle cx="91" cy="41" r="8" fill="#fca5a5"/>
+                                        <polygon points="97,36 105,39 97,42" fill="#f472b6"/>
+                                        <ellipse cx="42" cy="84" rx="22" ry="20" fill="#58cc02"/>
+                                        <circle cx="34" cy="79" r="7" fill="#ffffff"/>
+                                        <circle cx="49" cy="79" r="7" fill="#ffffff"/>
+                                        <circle cx="35" cy="79" r="3.5" fill="#1e293b"/>
+                                        <circle cx="48" cy="79" r="3.5" fill="#1e293b"/>
+                                        <polygon points="39,86 45,86 42,92" fill="#ff9600"/>
+                                        <polygon points="68,58 62,42 74,52" fill="#facc15"/>
+                                        <polygon points="94,58 100,42 88,52" fill="#facc15"/>
+                                        <circle cx="81" cy="74" r="16" fill="#facc15"/>
+                                        <circle cx="81" cy="75" r="10" fill="#9a5b3b"/>
+                                        <circle cx="72" cy="77" r="2.5" fill="#ef4444"/>
+                                        <circle cx="90" cy="77" r="2.5" fill="#ef4444"/>
+                                        <circle cx="78" cy="74" r="1.5" fill="#1e293b"/>
+                                        <circle cx="84" cy="74" r="1.5" fill="#1e293b"/>
+                                        <ellipse cx="81" cy="96" rx="14" ry="12" fill="#facc15"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="space-y-1.5">
+                                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                                    <i data-lucide="vibrate" class="w-3.5 h-3.5"></i> Özgün Dokunsal Titreşim
+                                </span>
+                                <h3 class="text-lg font-extrabold text-slate-800 pt-1">Duyusal Marka Tanıma</h3>
+                            </div>
+                        </div>
+                        <div class="h-4"></div>
+                    </div>
+                `,
+                renderExternalCallouts: () => `
+                    <!-- Left Overflow Comic Bubble with Curvy Tail Arrow pointing to Haptic Icon -->
+                    <div class="hidden sm:flex items-center gap-1 absolute -left-32 top-44 z-40">
+                        <div class="bg-white text-slate-900 border-2 border-slate-900 text-[11px] font-bold px-3 py-2 rounded-2xl shadow-[0_4px_0_#0f172a] max-w-[145px] leading-snug">
+                            Sayfa yüklenmeden önce sıfır zihinsel çabayla marka bağı kurulur.
+                        </div>
+                        <svg class="w-12 h-10 text-emerald-400 shrink-0 -ml-1" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 18 C14 6, 26 28, 43 16 M37 11 L44 16 L38 22"/>
+                        </svg>
+                    </div>
+
+                    <!-- Right Overflow Comic Bubble with Curvy Tail Arrow pointing to App Screen -->
+                    <div class="hidden sm:flex items-center gap-1 absolute -right-32 bottom-28 z-40">
+                        <svg class="w-12 h-10 text-amber-400 shrink-0 -mr-1" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M46 18 C34 28, 22 8, 5 18 M11 12 L4 18 L11 23"/>
+                        </svg>
+                        <div class="bg-white text-slate-900 border-2 border-slate-900 text-[11px] font-bold px-3 py-2 rounded-2xl shadow-[0_4px_0_#0f172a] max-w-[145px] leading-snug">
+                            İkon değişse de karakteristik titreşim eski alışkanlık şemasını uyandırır.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                badge: "02 • DUYGUSAL KARŞILAMA VE TELAFİ",
+                badgeColor: "sky",
+                title: "Pişmanlığı Harekete Dönüştüren O Sihirli Cümle",
+                subtitle: "'Hemen Arayı Kapat' butonu kullanıcının suçluluk duygusunu nasıl umuda çeviriyor?",
+                caption: "2. Adım: Gerçek Ekran Görüntüsü (19:09) • Kişiselleştirilmiş Karşılama",
+                tags: ["Kokteyl Partisi Etkisi", "Kayıptan Kaçınma", "Denetim Odağı"],
+                observation: "Açılışın hemen ardından o tanıdık yeşil kuş maskotu sevinçle zıplayarak adımla sesleniyor: 'Bak kim gelmiş! Tekrar hoş geldin, Dilara Elhan!' Hemen altında ise parlak mavi bir buton duruyor: 'HEMEN ARAYI KAPAT'. Bu cümle bana bir yandan 'keşke bu kadar ara vermeseydim' pişmanlığını hissettirirken, diğer yandan 'sorun değil, kaybettiğin zamanı birlikte telafi edebiliriz' güvenini verdi.",
+                psychologyTitle: "Kokteyl Partisi Etkisi ve Algılanan Denetim Odağı",
+                psychologyText: "Sosyal psikolojideki \"kokteyl partisi etkisi\" (cocktail party effect) gereği, kişinin doğrudan kendi adını görmesi seçici dikkati anında kilitler. Buton metninin 'Devam Et' gibi nötr bir ifade yerine 'arayı kapatmak' üzerine kurulması ise \"kayıptan kaçınma\" (loss aversion) dürtüsünü harekete geçirirken, kullanıcıya durumu düzeltebileceğine dair \"içsel denetim odağı\" (internal locus of control) ve öz-yeterlik duygusu aşılar.",
+                metricTitle: "Geri Dönen Kullanıcı Aktivasyonu (Resurrection Rate)",
+                metricText: "Duygusal karşılığı olan mikro-metinler (microcopy), uzun süre ara vermiş kullanıcının ilk eyleme geçme direncini kırarak tıklama oranını (CTR) yükseltir.",
+                hypothesis: null,
+                renderScreen: () => `
+                    <div class="h-full flex flex-col justify-between p-5 pt-11 bg-white text-slate-800">
+                        <div class="flex justify-between items-center text-[11px] text-slate-500 font-semibold">
+                            <span>19:09 ◀ App Store</span>
+                            <span>82%</span>
+                        </div>
+                        <div class="flex justify-start pt-2">
+                            <span class="text-slate-400 text-lg font-bold">✕</span>
+                        </div>
+                        <div class="my-auto flex flex-col items-center text-center space-y-4 px-2">
+                            <div class="w-28 h-28 flex items-center justify-center animate-float">
+                                <svg viewBox="0 0 120 120" class="w-28 h-28">
+                                    <ellipse cx="60" cy="68" rx="36" ry="32" fill="#58cc02"/>
+                                    <polygon points="24,62 10,45 28,50" fill="#58cc02"/>
+                                    <polygon points="96,62 110,45 92,50" fill="#58cc02"/>
+                                    <circle cx="46" cy="58" r="13" fill="#ffffff"/>
+                                    <circle cx="74" cy="58" r="13" fill="#ffffff"/>
+                                    <circle cx="48" cy="56" r="6" fill="#1e293b"/>
+                                    <circle cx="72" cy="56" r="6" fill="#1e293b"/>
+                                    <circle cx="50" cy="54" r="2" fill="#ffffff"/>
+                                    <circle cx="74" cy="54" r="2" fill="#ffffff"/>
+                                    <polygon points="54,68 66,68 60,79" fill="#ff9600"/>
+                                    <ellipse cx="60" cy="103" rx="22" ry="4" fill="#e2e8f0"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-800 leading-snug">
+                                Bak kim gelmiş! Tekrar hoş geldin, <span class="text-emerald-600">Dilara Elhan!</span>
+                            </h3>
+                            <!-- Analytic Callout with Squiggly Arrow -->
+                            <div class="flex flex-col items-center text-sky-600">
+                                <svg class="w-7 h-5" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                    <path d="M16 22 C10 17, 22 12, 16 4 M12 7 L16 3 L20 7"/>
+                                </svg>
+                                <span class="text-[10px] font-semibold bg-sky-50 border border-sky-200/80 px-2.5 py-0.5 rounded-full">
+                                    (Kişiselleştirilmiş & telafi edici karşılama metni)
+                                </span>
+                            </div>
+                        </div>
+                        <div class="pb-3 space-y-1.5">
+                            <div class="w-full py-3.5 rounded-2xl duo-btn-blue text-white font-extrabold text-xs tracking-wider text-center uppercase">
+                                HEMEN ARAYI KAPAT
+                            </div>
+                            <div class="flex flex-col items-center text-sky-600">
+                                <svg class="w-6 h-4" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                    <path d="M16 18 C11 13, 21 9, 16 3 M12 6 L16 2 L20 6"/>
+                                </svg>
+                                <span class="text-[10px] font-semibold text-center">(Telafi edici ana eylem butonu)</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                badge: "03 • BEKLENTİ KIRILMASI VE KOPUŞ",
+                badgeColor: "rose",
+                title: "İspanyolca Beklerken Japonca Sınavına Girmek",
+                subtitle: "Kullanıcı niyetini sormadan yapılan otomatik yönlendirme nasıl anında terk yaratır?",
+                caption: "3. Adım: Gerçek Ekran Görüntüsü (19:11) • Bağlam Uyumsuzluğu ve Çıkış",
+                tags: ["Bilişsel Çelişki", "Beklenti İhlali", "Yetkinlik Kaybı"],
+                observation: "Büyük bir motivasyonla 'HEMEN ARAYI KAPAT' butonuna bastığımda sistem beni kendi İspanyolca kursum yerine, aynı hesabı kullanan kardeşimin çalıştığı Japonca eşleştirme testine ('su / みず', 'çay / おちゃ') soktu. Hiç bilmediğim bir alfabeyle karşılaşınca ne yapacağımı şaşırdım ve o an uygulamayı tamamen kapattım.",
+                psychologyTitle: "Bilişsel Çelişki ve Yetkinlik Algısının Sarsılması",
+                psychologyText: "İnsan zihni bir eyleme başlarken zihninde belirgin bir beklenti şeması kurar; ancak niyetimizle taban tabana zıt bir uyaranla karşılaştığımızda \"bilişsel çelişki\" (cognitive dissonance) ortaya çıkar ve bu çelişki karar verme süreçlerimizde yoğun bir stres yaratır. Tam o anda bireyin kendi becerisine dair en temel psikolojik dayanaklarından biri olan \"yetkinlik\" (competence) algısı sarsıldığında, zihin bu stresi yönetmek yerine kendini korumaya alarak kaçınma tepkisi verir ve ortamı terk eder.",
+                metricTitle: "Anlık Oturum Terki (Immediate Session Drop-off)",
+                metricText: "Ortak cihaz veya çoklu dil kullanan profillerde bağlam teyidi almadan doğrudan derse sokmak, geri kazanılan kullanıcının ilk 10 saniyede kaybedilmesine yol açar.",
+                hypothesis: "Geri dönen kullanıcıyı doğrudan bir derse atmak yerine, tek dokunuşluk bir 'Kurs Onay Ekranı' ('İspanyolca ile mi devam edelim, Japonca mı?') sunmak, yanlış bağlam kaynaklı oturum terklerini düşürecektir.",
+                renderScreen: () => `
+                    <div class="h-full flex flex-col justify-between p-4 pt-11 bg-white text-slate-800">
+                        <div>
+                            <div class="flex justify-between text-[11px] text-slate-500 font-semibold mb-2">
+                                <span>19:11</span>
+                                <span class="text-lime-600 font-bold">duolingo</span>
+                                <span>81%</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="text-slate-400 text-sm">⚙</span>
+                                <div class="flex-1 h-3 bg-slate-200 rounded-full overflow-hidden">
+                                    <div class="w-1/4 h-full bg-lime-500 rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between gap-1">
+                                <h4 class="text-sm font-extrabold text-slate-800">Eşleşen çiftlere dokun</h4>
+                                <span class="px-2 py-0.5 bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-semibold rounded-md">(Yanlış kurs!)</span>
+                            </div>
+                        </div>
+
+                        <!-- Japanese Matching Grid from Screenshot -->
+                        <div class="grid grid-cols-2 gap-2.5 my-auto py-2">
+                            <div class="duo-card rounded-xl py-3 px-2 text-center text-xs font-bold text-slate-700">su</div>
+                            <div class="duo-card rounded-xl py-2 px-2 text-center">
+                                <div class="text-[9px] text-slate-400">o cha</div>
+                                <div class="text-xs font-bold text-slate-800">おちゃ</div>
+                            </div>
+                            <div class="duo-card rounded-xl py-3 px-2 text-center text-xs font-bold text-slate-700">lütfen</div>
+                            <div class="duo-card rounded-xl py-2 px-2 text-center">
+                                <div class="text-[9px] text-slate-400">mi zu</div>
+                                <div class="text-xs font-bold text-slate-800">みず</div>
+                            </div>
+                            <div class="duo-card rounded-xl py-3 px-2 text-center text-xs font-bold text-slate-700">çay</div>
+                            <div class="duo-card rounded-xl py-2 px-2 text-center">
+                                <div class="text-[9px] text-slate-400">su shi</div>
+                                <div class="text-xs font-bold text-slate-800">すし</div>
+                            </div>
+                            <div class="duo-card rounded-xl py-3 px-2 text-center text-xs font-bold text-slate-700">suşi</div>
+                            <div class="duo-card rounded-xl py-2 px-2 text-center">
+                                <div class="text-[9px] text-slate-400">ku da sa i</div>
+                                <div class="text-xs font-bold text-slate-800">ください</div>
+                            </div>
+                        </div>
+
+                        <!-- Analytic Callout -->
+                        <div class="flex flex-col items-center text-rose-700">
+                            <svg class="w-6 h-4" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <path d="M16 18 C11 13, 21 9, 16 3 M12 6 L16 2 L20 6"/>
+                            </svg>
+                            <div class="w-full bg-rose-50 border border-rose-200 rounded-xl p-2 text-[10px] font-semibold text-center">
+                                (Kardeşinin Japonca profili açıldı → Uygulamadan anında çıkış)
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                badge: "04 • SEÇİM MİMARİSİ VE OPTİMAL YENİLİK",
+                badgeColor: "purple",
+                title: "Sıradan Ödüllere Alışan Zihni Optimal Yenilikle Tazelemek",
+                subtitle: "Berlyne'in Uyarılma Kuramı: Neden ne tamamen aynı kalmak ne de her şeyi değiştirmek işe yarar?",
+                caption: "4. Adım: Yeniden Giriş • 'Lily'nin Korku Festivali' Etkinlik Ekranı",
+                tags: ["Berlyne Uyarılma Kuramı", "Optimal Yenilik", "Hedonik Uyum"],
+                observation: "Uygulamaya tekrar girip Japonca testinden çıktığım an karşıma tam ekran 'Lily'nin Korku Festivali' penceresi çıktı. Aşağıda dikkat çekici bir 'BİR GÖZ AT' butonu, sağ üstte ise zor fark edilen bir çarpı (X) vardı. Standart günlük ödüllerin üzerine bir de bu tematik etkinlik ödüllerinin eklendiğini gördüm.",
+                psychologyTitle: "Berlyne'in Uyarılma Kuramı ve Optimal Yenilik (Ters-U Eğrisi)",
+                psychologyText: "Daniel Berlyne'in \"uyarılma ve optimal yenilik kuramı\"na (arousal theory / ters-U eğrisi) göre, zihin aynı ödüle sürekli maruz kaldığında \"hedonik uyum\" (hedonic adaptation) gelişir; uyarılma düzeyi düşer ve uyaran artık heyecan vermeyip can sıkıntısı yaratmaya başlar. Ancak sisteme tamamen yabancı ve yepyeni bir mekanik getirmek de zihinde aşırı uyarılma, belirsizlik ve kaygı doğurarak kullanıcıyı korkutma riski taşır. Duolingo burada tanıdık günlük ödül şemasını koruyup üzerine %15-20 oranında tematik bir katman (Lily'nin Korku Festivali) ekleyerek zihni tam da \"optimal yenilik\" bölgesinde tutuyor; asimetrik buton tasarımı ise \"dürtme kuramı\" (nudge) ile keşfi kolaylaştırıyor.",
+                metricTitle: "Özellik Keşfi ve Günlük Bağlılık (Stickiness)",
+                metricText: "Süreli tematik katmanlar hem yabancılaşma riskini önler hem de kaçırma korkusu (FOMO) yaratarak geri dönen kullanıcının ödül döngüsüne yeniden duyarlı hale gelmesini sağlar.",
+                hypothesis: null,
+                renderScreen: () => `
+                    <div class="h-full flex flex-col justify-between p-5 pt-11 bg-gradient-to-b from-indigo-950 via-purple-950 to-slate-950 text-white relative">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-semibold text-purple-200 bg-purple-500/20 px-2.5 py-1 rounded-full border border-purple-400/30">
+                                (Süreli Etkinlik Katmanı)
+                            </span>
+                            <span class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-xs text-slate-400">✕</span>
+                        </div>
+
+                        <div class="my-auto text-center space-y-4">
+                            <div class="w-24 h-24 mx-auto rounded-3xl bg-purple-900/60 border border-purple-500/40 flex items-center justify-center text-5xl shadow-lg shadow-purple-950 animate-float">
+                                🎃
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="text-xl font-extrabold text-purple-200">Lily'nin Korku Festivali</h3>
+                                <p class="text-xs text-purple-300/80 px-2 leading-relaxed">
+                                    (Günlük ödül şemasının üzerine eklenen tematik görev ve sandıklar)
+                                </p>
+                            </div>
+                            <div class="bg-white/10 rounded-2xl p-3 border border-purple-400/20 flex items-center justify-around text-xs">
+                                <div class="text-center">
+                                    <div class="text-lg">🎁</div>
+                                    <div class="text-[10px] text-slate-300">Günlük Ödül</div>
+                                </div>
+                                <div class="text-purple-400 font-bold">+</div>
+                                <div class="text-center">
+                                    <div class="text-lg">🦇</div>
+                                    <div class="text-[10px] text-purple-200 font-bold">Festival Ödülü</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pb-2 space-y-1.5">
+                            <div class="w-full py-3.5 rounded-2xl duo-btn-purple text-white font-extrabold text-xs tracking-wider text-center uppercase">
+                                BİR GÖZ AT
+                            </div>
+                            <div class="flex flex-col items-center text-purple-300">
+                                <svg class="w-6 h-4" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                    <path d="M16 18 C11 13, 21 9, 16 3 M12 6 L16 2 L20 6"/>
+                                </svg>
+                                <span class="text-[10px] text-center">(Baskın aksiyon butonu vs. silik kapatma ikonu)</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                badge: "05 • DEĞİŞİM YÖNETİMİ VE PSİKOLİNGUİSTİK",
+                badgeColor: "emerald",
+                title: "Müfredat Değişikliğini Tehdit Değil Destek Olarak Sunmak",
+                subtitle: "Vygotsky'nin Yakınsal Gelişim Alanı ve gündelik dil kullanımının öğrenmeye etkisi.",
+                caption: "5. Adım: Gerçek Ekran Görüntüleri (19:14 – 19:18) • İspanyolca Güncellemesi & Oscar",
+                tags: ["Değişim Direnci", "Yakınsal Gelişim Alanı", "Kullanım Temelli Dil Edinimi"],
+                observation: "Japonca kursundan çıkıp kendi İspanyolca kursuma geçtiğim anda uygulama arayüzünün otomatik olarak İngilizceye döndüğünü fark ettim ve maskot beni şu notla karşıladı: 'Hi! I updated the Spanish course, and added some extra lessons to get you up to speed!' (Türkçesi: 'Merhaba! İspanyolca kursunu güncelledim ve arayı kapatıp hızlanman için ekstra dersler ekledim!' — altta 'KEEP LEARNING / Öğrenmeye Devam Et' butonuyla). İlerlememi silmek yerine, müfredata yeni eklenen ve gündelik konuşmada sık kullanılan kelimeleri ('En realidad, yo tengo un hijo y una hija.' / 'Aslında, bir oğlum ve bir kızım var.') öğreten 3 ara uyum bölümü yerleştirilmiş.",
+                psychologyTitle: "Değişim Direnci, Yakınsal Gelişim Alanı (ZPD) ve Dil Edinimi",
+                psychologyText: "Endüstri psikolojisinde ani sistem değişiklikleri kullanıcılarda \"değişim direnci\" (change resistance) yaratır. Duolingo, bu güncellemeyi 'seni hızlandırmak için eklenen destek' şeklinde çerçeveleyerek olası tepkiyi önlüyor. Öğreneni doğrudan zorlu ünitelere atmak yerine 3 ara basamak koyması Vygotsky'nin \"yakınsal gelişim alanı\" (ZPD) ve \"yapı iskelesi\" (scaffolding) kuramıyla birebir örtüşür. 'En realidad' (aslında) gibi gündelik söylem belirteçlerinin öne çekilmesi ise \"kullanım temelli dil edinimi kuramı\"na dayanarak iletişim yetkinliğini hızlandırır.",
+                metricTitle: "Güncelleme Sonrası Kullanıcı Tutundurma (Post-Update Retention)",
+                metricText: "Yumuşak geçiş sağlayan ara uyum bölümleri, büyük içerik güncellemelerinden sonra yaşanan kafa karışıklığı kaynaklı kopuşları önler.",
+                hypothesis: null,
+                renderScreen: () => `
+                    <div class="h-full flex flex-col justify-between p-4 pt-11 bg-white text-slate-800">
+                        <div class="flex justify-between text-[11px] text-slate-500 font-semibold">
+                            <span>19:14 → 19:18</span>
+                            <span class="text-lime-600 font-bold">duolingo</span>
+                            <span>80%</span>
+                        </div>
+
+                        <!-- Top Half: Update Speech Bubble from IMG_7087 -->
+                        <div class="space-y-1">
+                            <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-2.5 text-[11px] leading-relaxed text-slate-700">
+                                "Hi! I updated the Spanish course, and added some <span class="text-sky-500 font-bold">extra lessons</span> to get you up to speed!"
+                                <div class="mt-1.5 flex items-center justify-between">
+                                    <span class="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">(3 ara uyum bölümü)</span>
+                                    <span class="text-[10px] font-extrabold text-sky-600 uppercase">KEEP LEARNING</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-1 text-slate-500 px-1">
+                                <svg class="w-5 h-4 shrink-0 mt-0.5" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                    <path d="M12 18 C8 13, 16 9, 12 3 M9 6 L12 2 L15 6"/>
+                                </svg>
+                                <span class="text-[9px] leading-tight">(Türkçesi: "İspanyolca kursunu güncelledim ve arayı kapatman için ekstra dersler ekledim!" • Öğrenmeye Devam Et)</span>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Half: Oscar Lesson from IMG_7089 -->
+                        <div class="border-t border-slate-200 pt-2.5 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-slate-800">Repeat after Oscar</span>
+                                <span class="text-[10px] font-bold text-pink-500 bg-pink-50 px-2 py-0.5 rounded-full">⚡ 17</span>
+                            </div>
+                            <div class="duo-card rounded-2xl p-2.5 bg-white flex items-start gap-2">
+                                <span class="text-sky-500 text-sm">🔊</span>
+                                <p class="text-[11px] font-semibold text-slate-700 leading-snug">
+                                    <span class="underline decoration-dotted decoration-sky-500 font-bold text-slate-900">En realidad</span>, yo tengo un hijo y una hija.
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-1 text-slate-500 px-1">
+                                <svg class="w-5 h-4 shrink-0" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                    <path d="M12 18 C8 13, 16 9, 12 3 M9 6 L12 2 L15 6"/>
+                                </svg>
+                                <span class="text-[9px]">(Türkçesi: "Aslında, bir oğlum ve bir kızım var.")</span>
+                            </div>
+                            <div class="flex items-center justify-center gap-3 pt-0.5">
+                                <div class="w-10 h-10 rounded-full bg-amber-100 border-2 border-amber-300 flex items-center justify-center text-xl">
+                                    👨🏽‍🦱
+                                </div>
+                                <div class="flex-1 py-2 rounded-xl duo-btn-blue text-white text-center text-xs font-bold flex items-center justify-center gap-1.5">
+                                    <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                badge: "06 • UX ELEŞTİRİSİ: BİLİŞSEL AŞIRI YÜK",
+                badgeColor: "amber",
+                title: "Çok Fazla Renk, Çok Fazla Buton ve Uzayan Karar Süresi",
+                subtitle: "Arayüzdeki görsel kalabalık zihni yorduğunda temel eylem nasıl gecikir?",
+                caption: "6. Adım: Eleştirel Bakış • Görsel Karmaşa ve Karar Yorgunluğu",
+                tags: ["Hick Yasası", "Bilişsel Yük Kuramı", "Karar Yorgunluğu"],
+                observation: "Ana ekrana döndüğümde gözümü yoran bir renk cümbüşü ve basabileceğim onlarca farklı ikonla karşılaştım: seri sayacı, elmaslar, canlar, sandıklar, günlük görevler, mağaza bildirimleri ve ders halkaları... Bu seçenek kalabalığı zihnimi yordu ve sadece tek bir derse başlama kararımı bile geciktirdi.",
+                psychologyTitle: "Hick Yasası ve Dışsal Bilişsel Yük (Extraneous Cognitive Load)",
+                psychologyText: "Bilişsel psikolojideki \"Hick yasası\"na göre, bir ekrandaki seçenek sayısı arttıkça bireyin karar verme ve tepki süresi logaritmik olarak uzar. Aynı anda dikkat talep eden yüksek kontrastlı uyaranlar, sınırlı olan çalışma belleğini gereksiz yere meşgul ederek \"bilişsel aşırı yüke\" ve \"karar yorgunluğuna\" (decision fatigue) yol açar.",
+                metricTitle: "İlk Eyleme Geçme Süresinde (TTFA) Uzama",
+                metricText: "Görsel gürültü ana hedefin (derse başlama) belirginliğini gölgeleyerek kullanıcının alışkanlık döngüsüne girişini yavaşlatır.",
+                hypothesis: "Ana ekranda \"aşamalı gösterim\" (progressive disclosure) ilkesini uygulayarak ikincil rozet ve bildirimleri sadeleştirmek, kullanıcının karşısına tek bir baskın 'Derse Başla' odak noktası çıkarmak TTFA süresini kısaltıp ders başlatma oranını artıracaktır. Ancak ürünün temel amacı kullanıcıyı hızla derse başlatmak değil de uygulama arayüzünde daha çok zaman geçirmesini (ekran süresini) artırmaksa, mevcut tasarım bu açıdan başarılı bir yaklaşım olarak değerlendirilebilir.",
+                renderScreen: () => `
+                    <div class="h-full flex flex-col justify-between p-4 pt-11 bg-slate-50 text-slate-800">
+                        <!-- Overloaded Top Bar -->
+                        <div class="grid grid-cols-4 gap-1.5 bg-white p-2 rounded-xl border border-slate-200 text-center text-[10px] font-extrabold">
+                            <div class="bg-red-100 text-red-600 py-1 rounded-lg">🇪🇸 12</div>
+                            <div class="bg-orange-100 text-orange-600 py-1 rounded-lg">🔥 0</div>
+                            <div class="bg-sky-100 text-sky-600 py-1 rounded-lg">💎 450</div>
+                            <div class="bg-pink-100 text-pink-600 py-1 rounded-lg">❤️ 5</div>
+                        </div>
+
+                        <!-- Competing Banners -->
+                        <div class="space-y-2 my-auto">
+                            <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-2.5 rounded-xl text-[11px] font-bold flex justify-between items-center shadow">
+                                <span>🏆 Super Deneme + Korku Görevi!</span>
+                                <span class="bg-white text-purple-700 px-2 py-0.5 rounded text-[10px]">AL</span>
+                            </div>
+
+                            <!-- Cluttered Node Path -->
+                            <div class="relative py-3 flex flex-col items-center space-y-2.5 bg-white rounded-2xl border border-slate-200 p-3">
+                                <span class="absolute top-2 right-2 bg-amber-400 text-slate-950 text-[9px] font-extrabold px-1.5 py-0.5 rounded animate-pulse">2X XP!</span>
+                                <div class="w-12 h-12 rounded-full duo-btn-green text-white flex items-center justify-center font-extrabold text-sm">★</div>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-amber-400 text-white flex items-center justify-center text-xs font-bold shadow">🎁</div>
+                                    <div class="w-10 h-10 rounded-full bg-sky-400 text-white flex items-center justify-center text-xs font-bold shadow">⚡</div>
+                                    <div class="w-10 h-10 rounded-full bg-purple-500 text-white flex items-center justify-center text-xs font-bold shadow">🦉</div>
+                                </div>
+                                <div class="flex flex-col items-center text-amber-700 pt-1">
+                                    <svg class="w-6 h-4" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                        <path d="M16 18 C11 13, 21 9, 16 3 M12 6 L16 2 L20 6"/>
+                                    </svg>
+                                    <p class="text-[10px] font-semibold text-center">
+                                        (Aynı anda 8+ rekabet eden tıklama hedefi)
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Nav Clutter -->
+                        <div class="grid grid-cols-5 gap-1 bg-white p-2 rounded-xl border border-slate-200 text-center text-sm">
+                            <div class="bg-sky-100 rounded-lg py-1">🏠</div>
+                            <div class="py-1">🏋️</div>
+                            <div class="py-1">🛡️</div>
+                            <div class="py-1">🎯</div>
+                            <div class="py-1">🛍️</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 7,
+                badge: "07 • UX ELEŞTİRİSİ: UTANDIRMA VE ONAY İHTİYACI",
+                badgeColor: "rose",
+                title: "Küçümseyen Mesajlar ve Paradoksal Onay Arayışı",
+                subtitle: "'Sosyal medyada 15 dakikada ne yapabilirsin ki?' cümlesi zihinde nasıl bir döngü kuruyor?",
+                caption: "7. Adım: Eleştirel Bakış • Yükleme Ekranındaki Suçluluk Çerçevesi",
+                tags: ["Koşullu Öz-Değer", "İçe Atılmış Düzenleme", "Davranışsal Etik"],
+                observation: "Yükleme ekranında şu cümle beliriyor: '15 minutes a day can teach you a language. What can 15 minutes of social media do?' (Türkçesi: 'Günde 15 dakika sana bir dil öğretebilir. Peki 15 dakikalık sosyal medya ne yapabilir?'). Bu kıyaslama bana kendimi düşük görülmüş ve yargılanmış hissettirdi; fakat işin ilginç yanı, tam da bu yetersizlik hissi yüzünden maskotun onayını kazanmaya daha fazla ihtiyaç duydum.",
+                psychologyTitle: "Koşullu Öz-Değer ve İçe Atılmış Düzenleme (Self-Determination Theory)",
+                psychologyText: "Sosyal medya alışkanlığını küçümsemek, kullanıcının \"koşullu öz-değerini\" (contingent self-worth) tehdit ederek değerli hissetmeyi 'üretken' olmaya bağlar; \"öz-belirleme kuramı\"na (self-determination theory) göre bu durum içsel keyif yerine suçluluktan kaçınmaya dayalı \"içe atılmış düzenleme\" (introjected regulation) yaratır. Kullanıcının bağlılığını içsel keyif gibi pozitif bir destekleyici yerine suçluluktan kaçınmaya dayalı bu mekanizmayla pekiştirmek, haz üzerinden ilerlemediği için uzun vadede riskli olabilir; ancak aynı zamanda duygusal telafi arayışı üzerinden çok yönlü bir bağlılık yaratma potansiyeli taşır ve davranışsal tasarım etiği açısından tartışmalı bir zeminde durur.",
+                metricTitle: "Kısa Vadeli İtaat vs. Uzun Vadeli Tükenmişlik",
+                metricText: "Suçluluk temelli dürtmeler o anki dersi tamamlatsa da, uzun vadede \"psikolojik tepkisellik\" (reactance) ve duygusal yorgunluk biriktirerek kopuş riskini büyütür.",
+                hypothesis: "Yargılayıcı yükleme metinlerini öz-yeterlik ve olumlu pekiştirme odaklı mesajlarla ('Bugün ayıracağın 15 dakika seni gerçek bir İspanyolca sohbete 1 adım daha yaklaştırır') değiştirmek (deplace etmek), uzun vadede güvenilirliği ve kullanıcıyla kurulan olumlu ilişkiyi artıracaktır. Burada doğrudan risk almak yerine kontrollü bir A/B testine gidilebilir.",
+                renderScreen: () => `
+                    <div class="h-full flex flex-col justify-between p-5 pt-11 bg-white text-slate-800">
+                        <div class="flex justify-between text-[11px] text-slate-400 font-semibold">
+                            <span>19:12</span>
+                            <span>80%</span>
+                        </div>
+
+                        <!-- Clean Reconstructed Loading Screen -->
+                        <div class="my-auto flex flex-col items-center text-center space-y-4 px-2">
+                            <div class="w-24 h-24 flex items-center justify-center animate-float">
+                                <svg viewBox="0 0 100 100" class="w-20 h-20">
+                                    <ellipse cx="50" cy="55" rx="32" ry="28" fill="#58cc02"/>
+                                    <circle cx="38" cy="46" r="11" fill="#ffffff"/>
+                                    <circle cx="62" cy="46" r="11" fill="#ffffff"/>
+                                    <circle cx="38" cy="42" r="5" fill="#1e293b"/>
+                                    <circle cx="62" cy="42" r="5" fill="#1e293b"/>
+                                    <polygon points="45,56 55,56 50,64" fill="#ff9600"/>
+                                </svg>
+                            </div>
+                            <div class="space-y-2">
+                                <p class="text-xs font-extrabold tracking-widest text-slate-400 uppercase">LOADING...</p>
+                                <p class="text-xs font-medium text-slate-600 leading-relaxed">
+                                    15 minutes a day can teach you a language. What can 15 minutes of social media do?
+                                </p>
+                            </div>
+                            <!-- Analytic Translation Callout -->
+                            <div class="flex flex-col items-center text-rose-700 pt-1">
+                                <svg class="w-6 h-4" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                    <path d="M16 18 C11 13, 21 9, 16 3 M12 6 L16 2 L20 6"/>
+                                </svg>
+                                <span class="text-[10px] font-semibold bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-xl leading-snug">
+                                    (Türkçesi: "Günde 15 dakika sana bir dil öğretebilir. Peki 15 dakikalık sosyal medya ne yapabilir?")
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="h-4"></div>
+                    </div>
+                `
+            },
+            {
+                id: 8,
+                badge: "08 • TERS TEPME VE PM ÇÖZÜM ÖNERİSİ",
+                badgeColor: "sky",
+                title: "273 Günlük Seri Kaybı: Görünmez Emeğin Yarattığı Kopuş",
+                subtitle: "Sıfırlanma travmasını 'Kişisel Rekor' rozetiyle kendinle yarışma motivasyonuna çevirmek.",
+                caption: "8. Adım: Gerçek Profil Ekranı (19:38) • Ekleme Noktaları",
+                tags: ["Yoksunluk İhlali Etkisi", "Sahiplik Etkisi", "Ustalık Yönelimi"],
+                observation: "Seri (streak) devam ederken muazzam bir itici güçtü; ancak 273 günlük emeğimi tek bir günde kaybettiğimde her şeye sıfırdan başlıyormuşum gibi hissettim ve uygulamayı 9 ay bıraktım. Üstelik bugün geri döndüğümde, profilimde yalnızca güncel '6 gün' serisi görünüyor; daha önce 273 gün boyunca emek verdiğimi gösteren hiçbir iz yok.",
+                psychologyTitle: "Yoksunluk İhlali Etkisi (AVE) ve Sahiplik Etkisi Kaybı",
+                psychologyText: "Davranış psikolojisindeki \"yoksunluk ihlali etkisi\"ne (abstinence violation effect / 'ya hep ya hiç' yanılgısı) göre, kusursuz giden bir zincir bir kez koptuğunda birey 'zaten her şey bozuldu' düşüncesiyle davranışı tamamen terk eder. Geçmiş 273 günlük yatırımın tamamen silinmesi ise \"sahiplik etkisini\" (endowment effect) ve harcanan emeğin sosyal görünürlüğünü yok ederek geri dönüş motivasyonunu kırar.",
+                metricTitle: "Seri Kaybı Sonrası Uzun Süreli Kopuş (Post-Streak Churn)",
+                metricText: "Ya hep ya hiç mantığıyla çalışan seri sayaçları, en sadık kullanıcıları bile tek bir kırılma anında kaybetme riski taşır.",
+                hypothesis: "Mevcut profil ekranını bozmadan; hem bireysel maskot/kostüm alanının bir köşesine hem de 'GENEL BAKIŞ' sekmesinin hemen altına kalıcı bir 'En Uzun Seri Rekoru' (🏆 273 Gün) eklemek, geçmiş emeği görünür kılar ve \"ustalık hedefi yönelimi\" (mastery goal orientation) ile öz-rekabeti tetikleyerek sıfırdan başlayan kullanıcıya kendi rekorunu geçme motivasyonu verir.",
+                renderExternalCallouts: () => `
+                    <!-- Top-Right Overflow Callout pointing to Avatar/Costume -->
+                    <div class="hidden sm:flex items-center gap-1.5 absolute -right-32 top-24 z-40">
+                        <svg class="w-12 h-8 text-amber-400 shrink-0" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                            <path d="M46 6 C32 2, 20 18, 4 16 M10 11 L3 16 L10 21"/>
+                        </svg>
+                        <div class="bg-slate-900/95 border border-amber-400/60 text-amber-200 text-[10px] font-bold px-2.5 py-1.5 rounded-xl shadow-xl max-w-[135px] leading-snug">
+                            (Öneri 1: Kostüm/avatar alanına rekor rozeti)
+                        </div>
+                    </div>
+
+                    <!-- Bottom-Right Overflow Callout pointing to GENEL BAKIŞ -->
+                    <div class="hidden sm:flex items-center gap-1.5 absolute -right-32 bottom-14 z-40">
+                        <svg class="w-12 h-8 text-emerald-400 shrink-0" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                            <path d="M46 26 C30 28, 20 14, 4 16 M10 11 L3 16 L10 21"/>
+                        </svg>
+                        <div class="bg-slate-900/95 border border-emerald-400/60 text-emerald-200 text-[10px] font-bold px-2.5 py-1.5 rounded-xl shadow-xl max-w-[135px] leading-snug">
+                            (Öneri 2: Genel Bakış altına "🏆 Rekor: 273 gün")
+                        </div>
+                    </div>
+                `,
+                renderScreen: () => `
+                    <div class="h-full flex flex-col justify-between bg-white text-slate-800 overflow-hidden">
+                        <!-- Top Lavender Profile Header (Unchanged Original Screenshot) -->
+                        <div class="bg-[#eadcfb] pt-10 pb-3 px-4">
+                            <div class="flex justify-between items-center text-[10px] text-slate-700 font-bold mb-2">
+                                <span>19:38 ◀</span>
+                                <span class="bg-slate-800/10 px-1.5 py-0.5 rounded">15%</span>
+                            </div>
+                            <div class="flex justify-between items-center text-slate-700">
+                                <span class="text-base font-bold text-slate-500">✕</span>
+                                <span class="text-xs font-extrabold text-slate-700">Dilara Elhan</span>
+                                <div class="flex items-center gap-2 text-slate-600 text-xs">
+                                    <span>🧥</span>
+                                    <span>⚙</span>
+                                </div>
+                            </div>
+                            <!-- Custom Avatar Illustration -->
+                            <div class="mt-2 flex justify-center">
+                                <svg viewBox="0 0 120 105" class="w-24 h-20">
+                                    <!-- Hair -->
+                                    <path d="M36 45 Q30 70 42 75 L78 75 Q90 70 84 45 Z" fill="#5c3a21"/>
+                                    <!-- Blue Cap -->
+                                    <path d="M38 38 Q60 12 82 38 Z" fill="#1d4ed8"/>
+                                    <rect x="36" y="34" width="48" height="7" rx="3" fill="#2563eb"/>
+                                    <circle cx="60" cy="27" r="6" fill="#60a5fa"/>
+                                    <!-- Face -->
+                                    <circle cx="60" cy="52" r="18" fill="#f3c6a5"/>
+                                    <!-- Gold Earrings -->
+                                    <circle cx="41" cy="56" r="3.5" fill="none" stroke="#eab308" stroke-width="2"/>
+                                    <circle cx="79" cy="56" r="3.5" fill="none" stroke="#eab308" stroke-width="2"/>
+                                    <!-- Eyes & Smile -->
+                                    <circle cx="53" cy="49" r="3.5" fill="#1e293b"/>
+                                    <circle cx="67" cy="49" r="3.5" fill="#1e293b"/>
+                                    <circle cx="54" cy="48" r="1.2" fill="#ffffff"/>
+                                    <circle cx="68" cy="48" r="1.2" fill="#ffffff"/>
+                                    <path d="M56 58 Q60 63 64 58" fill="#e11d48"/>
+                                    <!-- Outfit -->
+                                    <path d="M40 72 L80 72 L86 102 L34 102 Z" fill="#0284c7"/>
+                                    <path d="M48 72 L60 88 L72 72 Z" fill="#ffffff"/>
+                                    <circle cx="68" cy="92" r="4" fill="#ef4444"/>
+                                    <circle cx="75" cy="90" r="4" fill="#ef4444"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Profile Body (Unchanged Original Screenshot) -->
+                        <div class="flex-1 px-4 py-2.5 flex flex-col justify-between bg-white">
+                            <div>
+                                <p class="text-[9px] font-extrabold text-slate-400 tracking-wide uppercase">@DİLARAELHANN • 2014 YILINDA KATILDI</p>
+                                <div class="grid grid-cols-3 gap-2 py-2 border-b border-slate-100 text-left">
+                                    <div>
+                                        <div class="flex items-center gap-1">
+                                            <span class="text-xs">🇪🇸</span>
+                                            <span class="text-[9px] font-bold bg-slate-100 text-slate-500 px-1 rounded">+3</span>
+                                        </div>
+                                        <p class="text-[9px] text-slate-400 mt-0.5">Kurslar</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-extrabold text-slate-800">50</p>
+                                        <p class="text-[9px] text-slate-400">Takip edilen</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-extrabold text-slate-800">49</p>
+                                        <p class="text-[9px] text-slate-400">Takipçi</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Add Friend Row -->
+                            <div class="flex gap-1.5">
+                                <div class="flex-1 py-1.5 rounded-xl border border-slate-200 text-center text-[10px] font-extrabold text-slate-600 shadow-sm">
+                                    👤+ ARKADAŞ EKLE
+                                </div>
+                                <div class="w-8 py-1.5 rounded-xl border border-slate-200 text-center text-[10px] font-bold text-slate-600 shadow-sm">
+                                    ⊞
+                                </div>
+                            </div>
+
+                            <!-- Blue Costume Banner -->
+                            <div class="bg-[#1cb0f6] rounded-2xl p-2.5 text-white flex items-center justify-between">
+                                <div class="space-y-1">
+                                    <p class="text-[11px] font-extrabold leading-tight">Ders yaparak yeni kostümler kazan!</p>
+                                    <p class="text-[9px] font-bold text-sky-100">🕒 25 GÜN</p>
+                                    <span class="inline-block bg-white text-[#1cb0f6] text-[9px] font-extrabold px-3 py-1 rounded-lg uppercase">BİR GÖZ AT</span>
+                                </div>
+                                <div class="text-2xl">🐻</div>
+                            </div>
+
+                            <!-- GENEL BAKIŞ (Overview Section) -->
+                            <div class="space-y-1.5 pb-1">
+                                <p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">GENEL BAKIŞ</p>
+                                <div class="grid grid-cols-2 gap-1.5 text-[11px] font-extrabold text-slate-700">
+                                    <div class="flex items-center gap-1.5"><span>🔥</span><span>6 gün</span></div>
+                                    <div class="flex items-center gap-1.5"><span>🇯🇵</span><span>8,0</span></div>
+                                    <div class="flex items-center gap-1.5"><span>🏆</span><span>Yakut</span></div>
+                                    <div class="flex items-center gap-1.5"><span>⚡</span><span>44081 Puan</span></div>
+                                </div>
+                                <!-- Mobile-only fallback hint -->
+                                <p class="sm:hidden text-[9px] text-emerald-700 font-semibold pt-0.5">
+                                    (Öneri: Genel Bakış altına & avatar alanına "🏆 Rekor: 273 gün" eklenebilir)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        let currentSlide = 0;
+
+        const colorMap = {
+            emerald: {
+                badge: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+                tag: "bg-emerald-500/10 text-emerald-300 border-emerald-500/20",
+                iconBg: "bg-emerald-500/20 text-emerald-400"
+            },
+            sky: {
+                badge: "bg-sky-500/10 text-sky-400 border-sky-500/20",
+                tag: "bg-sky-500/10 text-sky-300 border-sky-500/20",
+                iconBg: "bg-sky-500/20 text-sky-400"
+            },
+            rose: {
+                badge: "bg-rose-500/10 text-rose-400 border-rose-500/20",
+                tag: "bg-rose-500/10 text-rose-300 border-rose-500/20",
+                iconBg: "bg-rose-500/20 text-rose-400"
+            },
+            purple: {
+                badge: "bg-purple-500/10 text-purple-400 border-purple-500/20",
+                tag: "bg-purple-500/10 text-purple-300 border-purple-500/20",
+                iconBg: "bg-purple-500/20 text-purple-400"
+            },
+            amber: {
+                badge: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+                tag: "bg-amber-500/10 text-amber-300 border-amber-500/20",
+                iconBg: "bg-amber-500/20 text-amber-400"
+            }
+        };
+
+        // Render dots in header
+        function renderDots() {
+            const dotsContainer = document.getElementById('step-dots');
+            dotsContainer.innerHTML = slides.map((s, idx) => `
+                <button onclick="goToSlide(${idx})" title="${s.title}" class="h-2 rounded-full transition-all duration-300 ${idx === currentSlide ? 'w-6 bg-emerald-400' : 'w-2 bg-slate-700 hover:bg-slate-500'}"></button>
+            `).join('');
+        }
+
+        // Render active slide
+        function renderSlide() {
+            const slide = slides[currentSlide];
+            const theme = colorMap[slide.badgeColor] || colorMap.emerald;
+
+            // Update phone screen
+            const phoneScreen = document.getElementById('phone-screen');
+            phoneScreen.innerHTML = slide.renderScreen();
+
+            // Update external overflow callouts (for Slide 9)
+            const externalCallouts = document.getElementById('phone-external-callouts');
+            if (externalCallouts) {
+                externalCallouts.innerHTML = slide.renderExternalCallouts ? slide.renderExternalCallouts() : '';
+            }
+
+            // Update caption
+            document.getElementById('screen-caption').innerHTML = `
+                <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+                <span>${slide.caption}</span>
+            `;
+
+            // Update right panel
+            const panel = document.getElementById('analysis-panel');
+            panel.innerHTML = `
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold tracking-wide border ${theme.badge}">
+                            ${slide.badge}
+                        </span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                        ${slide.title}
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-400 font-medium leading-relaxed">
+                        ${slide.subtitle}
+                    </p>
+                </div>
+
+                <!-- Tags -->
+                <div class="flex flex-wrap gap-2">
+                    ${slide.tags.map(tag => `
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${theme.tag}">
+                            #${tag}
+                        </span>
+                    `).join('')}
+                </div>
+
+                <!-- Cards Grid -->
+                <div class="space-y-3.5">
+                    <!-- Observation Card -->
+                    <div class="bg-emerald-950/60 border border-emerald-800/60 rounded-2xl p-4 sm:p-5 space-y-1.5">
+                        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-200/70">
+                            <i data-lucide="eye" class="w-4 h-4 text-sky-400"></i>
+                            <span>Kullanıcı Deneyimi ve Saha Gözlemi</span>
+                        </div>
+                        <p class="text-sm text-slate-100 leading-relaxed">
+                            ${slide.observation}
+                        </p>
+                    </div>
+
+                    <!-- Psychology Card -->
+                    <div class="bg-emerald-950/60 border border-emerald-800/60 rounded-2xl p-4 sm:p-5 space-y-1.5">
+                        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
+                            <i data-lucide="brain" class="w-4 h-4"></i>
+                            <span>${slide.psychologyTitle}</span>
+                        </div>
+                        <p class="text-sm text-slate-100 leading-relaxed">
+                            ${slide.psychologyText}
+                        </p>
+                    </div>
+
+                    <!-- Metric Impact Card -->
+                    <div class="bg-emerald-950/60 border border-emerald-800/60 rounded-2xl p-4 sm:p-5 space-y-1.5">
+                        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-purple-300">
+                            <i data-lucide="trending-up" class="w-4 h-4"></i>
+                            <span>Ürün ve Metrik Etkisi: ${slide.metricTitle}</span>
+                        </div>
+                        <p class="text-sm text-slate-200 leading-relaxed">
+                            ${slide.metricText}
+                        </p>
+                    </div>
+
+                    ${slide.hypothesis ? `
+                    <!-- PM Hypothesis & Solution Box -->
+                    <div class="bg-gradient-to-r from-emerald-900/60 to-teal-950/70 border border-emerald-400/35 rounded-2xl p-4 sm:p-5 space-y-1.5">
+                        <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-300">
+                            <i data-lucide="lightbulb" class="w-4 h-4 text-amber-400"></i>
+                            <span>Ürün Yöneticisi (PM) Çözüm Önerisi ve A/B Test Hipotezi</span>
+                        </div>
+                        <p class="text-sm text-emerald-50 leading-relaxed">
+                            ${slide.hypothesis}
+                        </p>
+                    </div>
+                    ` : ''}
+
+                    ${currentSlide === slides.length - 1 ? `
+                    <!-- Final Contact & Portfolio Footer Card -->
+                    <div class="bg-[#03120b]/90 border border-emerald-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                <span>Teşekkürler • İletişim & Portfolyo</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Davranışsal tasarım, kullanıcı araştırması ve ürün yönetimi rolleri üzerine sohbet etmek için bana ulaşabilirsiniz.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <a href="mailto:wdilaraelhan@gmail.com" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow">
+                                <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                                <span>wdilaraelhan@gmail.com</span>
+                            </a>
+                            <button onclick="copyEmail(this)" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-200 border border-emerald-700/70 font-semibold text-xs transition" title="E-postayı Kopyala">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Kopyala</span>
+                            </button>
+                            <a href="https://www.linkedin.com/in/dilara-elhan-55dd/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/30 font-bold text-xs transition">
+                                <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                                <span>LinkedIn / Dilara Elhan</span>
+                            </a>
+                        </div>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+
+            // Trigger slide entrance animation
+            const stage = document.getElementById('stage-container');
+            stage.classList.remove('slide-enter');
+            void stage.offsetWidth;
+            stage.classList.add('slide-enter');
+
+            // Update header counter & progress bar
+            document.getElementById('slide-counter').textContent = `${currentSlide + 1} / ${slides.length}`;
+            const progressPercent = ((currentSlide + 1) / slides.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            // Update navigation buttons
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const nextBtnText = document.getElementById('next-btn-text');
+
+            prevBtn.disabled = currentSlide === 0;
+            if (currentSlide === 0) {
+                nextBtnText.textContent = "Analize Başla";
+            } else if (currentSlide === slides.length - 1) {
+                nextBtnText.textContent = "Başa Dön";
+            } else {
+                nextBtnText.textContent = "Sonraki Adım";
+            }
+
+            renderDots();
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        // Global navigation functions
+        window.changeSlide = function(direction) {
+            if (direction === 1 && currentSlide === slides.length - 1) {
+                currentSlide = 0;
+            } else {
+                const nextIndex = currentSlide + direction;
+                if (nextIndex >= 0 && nextIndex < slides.length) {
+                    currentSlide = nextIndex;
+                }
+            }
+            renderSlide();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.goToSlide = function(index) {
+            if (index >= 0 && index < slides.length) {
+                currentSlide = index;
+                renderSlide();
+            }
+        };
+
+        // Keyboard arrow navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                window.changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                window.changeSlide(-1);
+            }
+        });
+
+        // Copy email helper using execCommand for iframe compatibility
+        window.copyEmail = function(btn) {
+            const tempInput = document.createElement('input');
+            tempInput.value = 'wdilaraelhan@gmail.com';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const span = btn.querySelector('span');
+            if (span) {
+                const originalText = span.textContent;
+                span.textContent = 'Kopyalandı!';
+                setTimeout(() => { span.textContent = originalText; }, 2000);
+            }
+        };
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSlide();
+        });
+    </script>
+</body>
+</html>
